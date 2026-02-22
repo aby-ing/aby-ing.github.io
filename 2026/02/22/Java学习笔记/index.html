@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Java 基础（1） | moye</title><meta name="author" content="moye"><meta name="copyright" content="moye"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="程序基本结构：代码的骨架任何一个Java程序，都像一个有固定结构的房子。理解这个结构，是写出规范代码的第一步。 Java程序基本结构一个最基础的Java程序，通常包含以下几个核心部分： 1234567891011121314&#x2F;&#x2F; 包声明（可选）package com.example;&#x2F;&#x2F; 导入语句import java.util.Scanner;&#x2F;&#x2F; 类声明public class HelloWo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Java 基础（1）">
+<meta property="og:url" content="http://example.com/2026/02/22/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.html">
+<meta property="og:site_name" content="moye">
+<meta property="og:description" content="程序基本结构：代码的骨架任何一个Java程序，都像一个有固定结构的房子。理解这个结构，是写出规范代码的第一步。 Java程序基本结构一个最基础的Java程序，通常包含以下几个核心部分： 1234567891011121314&#x2F;&#x2F; 包声明（可选）package com.example;&#x2F;&#x2F; 导入语句import java.util.Scanner;&#x2F;&#x2F; 类声明public class HelloWo">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-02-22T09:39:00.000Z">
+<meta property="article:modified_time" content="2026-02-22T10:04:01.512Z">
+<meta property="article:author" content="moye">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/img/butterfly-icon.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Java 基础（1）",
+  "url": "http://example.com/2026/02/22/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/",
+  "image": "http://example.com/img/butterfly-icon.png",
+  "datePublished": "2026-02-22T09:39:00.000Z",
+  "dateModified": "2026-02-22T10:04:01.512Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "moye",
+      "url": "http://example.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/2026/02/22/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Java 基础（1）',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">moye</span></a><a class="nav-page-title" href="/"><span class="site-name">Java 基础（1）</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"></div></nav><div id="post-info"><h1 class="post-title">Java 基础（1）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-02-22T09:39:00.000Z" title="发表于 2026-02-22 17:39:00">2026-02-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-02-22T10:04:01.512Z" title="更新于 2026-02-22 18:04:01">2026-02-22</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="程序基本结构：代码的骨架"><a href="#程序基本结构：代码的骨架" class="headerlink" title="程序基本结构：代码的骨架"></a>程序基本结构：代码的骨架</h1><p>任何一个Java程序，都像一个有固定结构的房子。理解这个结构，是写出规范代码的第一步。</p>
+<h2 id="Java程序基本结构"><a href="#Java程序基本结构" class="headerlink" title="Java程序基本结构"></a>Java程序基本结构</h2><p>一个最基础的Java程序，通常包含以下几个核心部分：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 包声明（可选）</span></span><br><span class="line"><span class="keyword">package</span> com.example;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 导入语句</span></span><br><span class="line"><span class="keyword">import</span> java.util.Scanner;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 类声明</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">HelloWorld</span> &#123;</span><br><span class="line">    <span class="comment">// 主方法：程序的入口点</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="comment">// 方法体：具体的执行逻辑</span></span><br><span class="line">        System.out.println(<span class="string">&quot;Hello, World!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>核心要点：</p>
+<ul>
+<li><p>包声明：<code>package</code> 用于管理代码的命名空间，避免类名冲突。</p>
+</li>
+<li><p>导入语句：<code>import</code> 用于引入其他包中的类，方便直接使用。</p>
+</li>
+<li><p>类声明：<code>public class</code> 定义了一个类，文件名必须与类名完全一致（包括大小写）。</p>
+</li>
+<li><p>主方法：<code>public static void main(String[] args)</code> 是JVM执行程序的入口，必须严格按照这个格式定义。</p>
+</li>
+</ul>
+<blockquote>
+<p>在实际项目中，包名通常使用反转域名的形式（如 <code>io.github.yuchen</code>），这是一种行业惯例，能有效避免命名冲突。</p>
+</blockquote>
+<h1 id="变量和数据类型：数据的容器"><a href="#变量和数据类型：数据的容器" class="headerlink" title="变量和数据类型：数据的容器"></a>变量和数据类型：数据的容器</h1><p>变量是存储数据的“盒子”，而数据类型则定义了这个“盒子”能装什么、占多大空间。</p>
+<h2 id="基本数据类型（8种）"><a href="#基本数据类型（8种）" class="headerlink" title="基本数据类型（8种）"></a>基本数据类型（8种）</h2><p>Java提供了8种内置的基本数据类型，分为四大类：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>关键字</th>
+<th>占用字节</th>
+<th>取值范围</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整数</td>
+<td><code>byte</code></td>
+<td>1</td>
+<td>-128 ~ 127</td>
+<td>节省空间的小数字</td>
+</tr>
+<tr>
+<td>整数</td>
+<td><code>short</code></td>
+<td>2</td>
+<td>-32768 ~ 32767</td>
+<td>很少使用</td>
+</tr>
+<tr>
+<td>整数</td>
+<td><code>int</code></td>
+<td>4</td>
+<td>-2³¹ ~ 2³¹-1</td>
+<td>默认整数类型</td>
+</tr>
+<tr>
+<td>整数</td>
+<td><code>long</code></td>
+<td>8</td>
+<td>-2⁶³ ~ 2⁶³-1</td>
+<td>大整数，需加 <code>L</code> 后缀</td>
+</tr>
+<tr>
+<td>浮点数</td>
+<td><code>float</code></td>
+<td>4</td>
+<td>约±3.40282347E+38</td>
+<td>需加 <code>F</code> 后缀，精度有限</td>
+</tr>
+<tr>
+<td>浮点数</td>
+<td><code>double</code></td>
+<td>8</td>
+<td>约±1.79769313486231570E+308</td>
+<td>默认浮点数类型</td>
+</tr>
+<tr>
+<td>字符</td>
+<td><code>char</code></td>
+<td>2</td>
+<td>0 ~ 65535</td>
+<td>存储单个Unicode字符</td>
+</tr>
+<tr>
+<td>布尔</td>
+<td><code>boolean</code></td>
+<td>1位</td>
+<td><code>true</code> &#x2F; <code>false</code></td>
+<td>逻辑判断</td>
+</tr>
+<tr>
+<td>常见坑点：</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li>整数溢出：<code>int</code> 类型的最大值是 2,147,483,647。如果运算结果超过这个值，就会发生溢出，得到错误的结果。<br>      &#96;int a &#x3D; Integer.MAX_VALUE;</li>
+</ul>
+<p>int b &#x3D; a + 1; &#x2F;&#x2F; 结果是 -2147483648，而不是预期的更大值&#96;</p>
+<ul>
+<li>浮点数精度：<code>float</code> 和 <code>double</code> 都是基于二进制的近似值，无法精确表示所有十进制小数。因此，永远不要用 <code>==</code> 来判断两个浮点数是否相等。<br>      &#96;double a &#x3D; 0.1 + 0.2; &#x2F;&#x2F; a 的值是 0.30000000000000004，而不是 0.3</li>
+</ul>
+<p>if (a &#x3D;&#x3D; 0.3) { &#x2F;&#x2F; 这个判断结果是 false<br>    &#x2F;&#x2F; …<br>}<code>            正确的做法是判断它们的差值是否小于一个极小值（如</code>1e-6<code>）：             </code>if (Math.abs(a - 0.3) &lt; 1e-6) {<br>    &#x2F;&#x2F; …<br>}&#96;</p>
+<h2 id="引用数据类型"><a href="#引用数据类型" class="headerlink" title="引用数据类型"></a>引用数据类型</h2><p>除了8种基本类型，其他都是引用类型，包括类、接口、数组等。最常用的就是 <code>String</code>（字符串）。</p>
+<ul>
+<li><p><code>String</code> 是不可变的：一旦创建，其内容就无法被修改。任何对 <code>String</code> 的操作（如 <code>substring</code>、<code>concat</code>）都会返回一个新的 <code>String</code> 对象。</p>
+</li>
+<li><p><code>==</code> vs <code>equals()</code>：<code>==</code> 比较的是两个引用是否指向内存中的同一个对象；<code>equals()</code> 才是比较两个字符串的内容是否相同。<br><code>String s1 = new String(&quot;abc&quot;); String s2 = new String(&quot;abc&quot;); s1 == s2; // false，因为是两个不同的对象 s1.equals(s2); // true，因为内容相同</code></p>
+</li>
+</ul>
+<h2 id="整数运算"><a href="#整数运算" class="headerlink" title="整数运算"></a>整数运算</h2><p>整数运算的规则相对简单，但有几个关键点需要注意：</p>
+<ul>
+<li><p>整数除法：两个整数相除，结果仍然是整数，小数部分会被直接截断，而不是四舍五入。<br>      <code>int a = 5 / 2; // a 的值是 2，而不是 2.5</code></p>
+</li>
+<li><p>取模运算：<code>%</code> 运算符返回的是除法的余数。注意，当被除数为负数时，结果的符号与被除数一致。<br>      &#96;int a &#x3D; -5 % 2; &#x2F;&#x2F; a 的值是 -1</p>
+</li>
+</ul>
+<p>int b &#x3D; 5 % -2; &#x2F;&#x2F; b 的值是 1&#96;</p>
+<ul>
+<li>运算优先级：遵循“先乘除后加减”的原则，必要时使用括号 <code>()</code> 来明确运算顺序。</li>
+</ul>
+<h2 id="浮点数运算"><a href="#浮点数运算" class="headerlink" title="浮点数运算"></a>浮点数运算</h2><p>浮点数运算主要用于处理小数，但精度问题是绕不开的话题。</p>
+<ul>
+<li><p>科学计数法：可以用 <code>1.23e4</code> 来表示 <code>12300</code>，方便书写很大或很小的数。</p>
+</li>
+<li><p>特殊值：<code>Double.POSITIVE_INFINITY</code>（正无穷）、<code>Double.NEGATIVE_INFINITY</code>（负无穷）、<code>Double.NaN</code>（非数字）。当除以0或对负数开平方时，会得到这些特殊值。</p>
+</li>
+</ul>
+<p>##布尔运算</p>
+<p>布尔运算用于逻辑判断，是流程控制的基础。</p>
+<ul>
+<li><p>逻辑运算符：<code>&amp;&amp;</code>（逻辑与）、<code>||</code>（逻辑或）、<code>!</code>（逻辑非）。</p>
+</li>
+<li><p>短路求值：<code>&amp;&amp;</code> 和 <code>||</code> 具有短路特性。即如果第一个操作数已经能确定整个表达式的结果，第二个操作数就不会被执行。这在避免空指针异常时非常有用。<br>      <code>if (str != null &amp;&amp; str.length() &gt; 0) {   // 如果 str 为 null，str.length() 就不会被执行，避免了 NullPointerException }</code></p>
+</li>
+</ul>
+<p>##字符和字符串</p>
+<ul>
+<li><p>字符 <code>char</code>：使用单引号 <code>&#39; &#39;</code> 包裹，本质上是一个16位的无符号整数，对应Unicode编码表中的一个字符。<br>      <code>char c = &#39;A&#39;; // 对应 Unicode 编码 65</code></p>
+</li>
+<li><p>字符串 <code>String</code>：使用双引号 <code>&quot; &quot;</code> 包裹，是一个字符序列。</p>
+<ul>
+<li><p>字符串常量池：Java会将字符串字面量（如 <code>&quot;abc&quot;</code>）缓存到常量池中，以节省内存。</p>
+</li>
+<li><p>字符串拼接：在循环中大量使用 <code>+</code> 拼接字符串会产生大量临时对象，严重影响性能。此时应使用 <code>StringBuilder</code> 或 <code>StringBuffer</code>。</p>
+</li>
+</ul>
+  <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 低效</span></span><br><span class="line"><span class="type">String</span> <span class="variable">s</span> <span class="operator">=</span> <span class="string">&quot;&quot;</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; <span class="number">1000</span>; i++) &#123;</span><br><span class="line">    s += i;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 高效</span></span><br><span class="line"><span class="type">StringBuilder</span> <span class="variable">sb</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StringBuilder</span>();</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; <span class="number">1000</span>; i++) &#123;</span><br><span class="line">    sb.append(i);</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">String</span> <span class="variable">s</span> <span class="operator">=</span> sb.toString();</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h1 id="数组"><a href="#数组" class="headerlink" title="数组"></a>数组</h1><p>数组是用来存储相同类型数据的固定大小容器。<br>在Java中，数组是一种<strong>固定长度、存储相同数据类型</strong>的线性容器，也是我们接触的第一个引用数据类型容器。它的核心优势是“批量存储、快速访问”，适合场景如存储一组学生成绩、一组用户ID等，是后续学习集合、算法的基础，新手需重点掌握其核心用法和避坑点。<br>和前面的基本数据类型不同，数组的使用需要经过“声明→初始化→访问”三个步骤，每一步都有明确的规范和易错点，下面结合实战细节逐一讲解，全程搭配可直接运行的代码示例。</p>
+<h2 id="一、数组的声明（规范写法）"><a href="#一、数组的声明（规范写法）" class="headerlink" title="一、数组的声明（规范写法）"></a>一、数组的声明（规范写法）</h2><p>数组声明的核心是“指定数据类型+数组标识”，中括号<code>[]</code>用于标识数组，有两种写法，推荐前者（更符合Java编码规范，可读性更强）。</p>
+<p>推荐写法：中括号跟在数据类型后，清晰区分“数组类型”和“变量名”</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[] arr;       <span class="comment">// 声明一个int类型数组，变量名arr</span></span><br><span class="line">String[] strArr; <span class="comment">// 声明一个String类型数组，变量名strArr</span></span><br><span class="line"></span><br><span class="line">不推荐写法</span><br><span class="line"><span class="comment">// int arr[];</span></span><br><span class="line"><span class="comment">// String strArr[];</span></span><br></pre></td></tr></table></figure>
+
+
+<p>⚠️ 注意：仅声明数组时，数组并未分配内存空间，不能直接存储元素，必须经过“初始化”后才能使用，否则会报错。</p>
+<h2 id="二、数组的初始化（核心步骤）"><a href="#二、数组的初始化（核心步骤）" class="headerlink" title="二、数组的初始化（核心步骤）"></a>二、数组的初始化（核心步骤）</h2><p>初始化的本质是“为数组分配内存空间，并给元素赋值”，分为两种方式，按需选择</p>
+<h3 id="1-静态初始化（直接指定元素）"><a href="#1-静态初始化（直接指定元素）" class="headerlink" title="1. 静态初始化（直接指定元素）"></a>1. 静态初始化（直接指定元素）</h3><p>适用于“已知数组所有元素”的场景，无需指定长度，数组长度会自动根据元素个数确定。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 简化写法</span></span><br><span class="line"><span class="type">int</span>[] arr1 = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>&#125;; <span class="comment">// 长度为5，元素依次为1、2、3、4、5</span></span><br><span class="line">String[] strArr1 = &#123;<span class="string">&quot;Java&quot;</span>, <span class="string">&quot;学习&quot;</span>, <span class="string">&quot;笔记&quot;</span>, <span class="string">&quot;数组&quot;</span>&#125;; <span class="comment">// 长度为4</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 完整写法</span></span><br><span class="line"><span class="type">int</span>[] arr2 = <span class="keyword">new</span> <span class="title class_">int</span>[]&#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>&#125;;</span><br><span class="line">String[] strArr2 = <span class="keyword">new</span> <span class="title class_">String</span>[]&#123;<span class="string">&quot;Hello&quot;</span>, <span class="string">&quot;Hexo&quot;</span>, <span class="string">&quot;Blog&quot;</span>&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>静态初始化时，不能同时指定长度和元素，比如<code>int[] arr = new int[3]{1,2,3};</code>会直接报错。</p>
+<h3 id="2-动态初始化（指定长度，默认赋值）"><a href="#2-动态初始化（指定长度，默认赋值）" class="headerlink" title="2. 动态初始化（指定长度，默认赋值）"></a>2. 动态初始化（指定长度，默认赋值）</h3><p>适用于“未知数组元素，仅知道长度”的场景，指定长度后，系统会自动给元素赋默认值（根据数据类型不同而不同）。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 动态初始化：指定长度为5，元素赋默认值</span></span><br><span class="line"><span class="type">int</span>[] arr3 = <span class="keyword">new</span> <span class="title class_">int</span>[<span class="number">5</span>]; <span class="comment">// int类型默认值为0，数组内容：[0, 0, 0, 0, 0]</span></span><br><span class="line"><span class="type">double</span>[] arr4 = <span class="keyword">new</span> <span class="title class_">double</span>[<span class="number">3</span>]; <span class="comment">// double类型默认值为0.0</span></span><br><span class="line"><span class="type">boolean</span>[] arr5 = <span class="keyword">new</span> <span class="title class_">boolean</span>[<span class="number">4</span>]; <span class="comment">// boolean类型默认值为false</span></span><br><span class="line">String[] arr6 = <span class="keyword">new</span> <span class="title class_">String</span>[<span class="number">2</span>]; <span class="comment">// 引用类型默认值为null，数组内容：[null, null]</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 动态初始化后，可手动修改元素值</span></span><br><span class="line">arr3[<span class="number">0</span>] = <span class="number">10</span>; <span class="comment">// 给第一个元素（下标0）赋值为10</span></span><br><span class="line">arr3[<span class="number">1</span>] = <span class="number">20</span>; <span class="comment">// 给第二个元素（下标1）赋值为20</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="三、数组的访问与遍历"><a href="#三、数组的访问与遍历" class="headerlink" title="三、数组的访问与遍历"></a>三、数组的访问与遍历</h2><p>数组元素通过“下标（索引）”访问，下标从0开始，最大下标 &#x3D; 数组长度 - 1。</p>
+<h3 id="1-单个元素访问"><a href="#1-单个元素访问" class="headerlink" title="1. 单个元素访问"></a>1. 单个元素访问</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[] arr = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>&#125;;</span><br><span class="line">System.out.println(arr[<span class="number">0</span>]); <span class="comment">// 访问第一个元素，输出1（下标0）</span></span><br><span class="line">System.out.println(arr[<span class="number">4</span>]); <span class="comment">// 访问最后一个元素，输出5（下标4 = 5-1）</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 手动修改元素值</span></span><br><span class="line">arr[<span class="number">2</span>] = <span class="number">30</span>; <span class="comment">// 将下标2的元素（原3）改为30</span></span><br><span class="line">System.out.println(arr[<span class="number">2</span>]); <span class="comment">// 输出30</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-数组遍历（批量访问所有元素）"><a href="#2-数组遍历（批量访问所有元素）" class="headerlink" title="2. 数组遍历（批量访问所有元素）"></a>2. 数组遍历（批量访问所有元素）</h3><p>遍历即“逐个访问数组元素”，推荐两种方式，优先使用增强for循环（无需控制下标，避免越界）。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[] arr = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>, <span class="number">50</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 方式1：增强for循环（推荐，适合仅“读取”元素，无需下标）</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> num : arr) &#123;</span><br><span class="line">    System.out.print(num + <span class="string">&quot; &quot;</span>); <span class="comment">// 输出：10 20 30 40 50</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">System.out.println(); <span class="comment">// 换行</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 方式2：普通for循环（适合“修改元素”或需要使用下标场景）</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; arr.length; i++) &#123;</span><br><span class="line">    arr[i] = arr[i] + <span class="number">5</span>; <span class="comment">// 每个元素加5</span></span><br><span class="line">    System.out.print(arr[i] + <span class="string">&quot; &quot;</span>); <span class="comment">// 输出：15 25 35 45 55</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="四、可能出错点"><a href="#四、可能出错点" class="headerlink" title="四、可能出错点"></a>四、可能出错点</h2><ul>
+<li>数组越界异常（最高频）下标超出“0 ~ 数组长度-1”的范围，会抛出<code>ArrayIndexOutOfBoundsException</code>异常，比如访问<code>arr[5]</code>（数组长度为5，最大下标为4）。int[] arr &#x3D; {1,2,3};<br>&#x2F;&#x2F; System.out.println(arr[3]); &#x2F;&#x2F; 错误，下标3超出范围，抛出越界异常</li>
+</ul>
+<p>-数组长度不可变数组一旦初始化，长度就固定不变，无法手动修改，即使元素被清空，长度也不会改变；若需要“动态增减元素”，后续需学习<code>ArrayList</code>集合。</p>
+<p>-数组是引用类型数组变量存储的是“数组在内存中的地址”，而非直接存储元素；当数组变量赋值为<code>null</code>时，数组不再指向任何内存空间，无法使用（会抛出空指针异常）。</p>
+<p>##五、补充</p>
+<ol>
+<li><p>数组长度获取：通过“数组名.length”获取，length是数组的只读属性（不是方法），不能赋值修改（比如<code>arr.length = 10;</code>会报错）。</p>
+</li>
+<li><p>数组默认值规律：基本类型数组默认值为“零值”（int→0、double→0.0），引用类型数组默认值为<code>null</code>。</p>
+</li>
+<li><p>数组适用场景：适合存储“数量固定、同类型”的数据，比如统计一组固定数量的成绩、存储一组固定的编号，不适合需要频繁增减元素的场景。</p>
+</li>
+</ol>
+<p>数组是Java中最基础的线性数据结构，核心作用是存储多个相同数据类型的元素，且一旦初始化，长度不可改变，适合需要批量管理同类型数据的场景（如存储一组成绩、一组编号）。</p>
+<p>数组的核心操作围绕「声明、初始化、使用」展开，以下是详细讲解，结合实战避坑：</p>
+<ul>
+<li>声明与初始化（3种常用方式）：数组声明时，中括号<code>[]</code>可跟在数据类型后，也可跟在变量名后（推荐前者，更规范），初始化分静态和动态两种，按需选择：<br>&#x2F;&#x2F; 方式1：仅声明（未初始化，不能直接使用，需后续赋值）</li>
+</ul>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[] arr; <span class="comment">// 推荐写法，规范清晰</span></span><br><span class="line"><span class="comment">// int arr[]; // 不推荐，可读性差，和C语言语法兼容但不符合Java习惯</span></span><br></pre></td></tr></table></figure>
+<p>&#x2F;&#x2F; 方式2：动态初始化（指定长度，元素赋默认值）</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">arr = <span class="keyword">new</span> <span class="title class_">int</span>[<span class="number">5</span>]; <span class="comment">// 长度为5，int类型默认值为0；若为String类型，默认值为null</span></span><br><span class="line"><span class="comment">// 动态初始化后可手动赋值</span></span><br><span class="line">arr[<span class="number">0</span>] = <span class="number">1</span>;</span><br><span class="line">arr[<span class="number">1</span>] = <span class="number">2</span>;</span><br></pre></td></tr></table></figure>
+<p>&#x2F;&#x2F; 方式3：静态初始化（直接指定元素，长度由元素个数自动决定）</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[] arr1 = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>&#125;; <span class="comment">// 最常用，简洁高效</span></span><br><span class="line"><span class="comment">// 也可写成完整形式（适合多行长元素）</span></span><br><span class="line"><span class="type">int</span>[] arr2 = <span class="keyword">new</span> <span class="title class_">int</span>[]&#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>&#125;;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>数组长度（不可变！）：数组一旦完成初始化，长度就固定不变，无法手动修改。可通过「数组名.length」获取长度，注意长度是元素个数，不是最大下标。</li>
+</ul>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"> <span class="type">int</span>[] arr = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>&#125;;</span><br><span class="line">System.out.println(arr.length); <span class="comment">// 输出3（元素个数）</span></span><br><span class="line"><span class="comment">// 错误写法：arr.length = 5; // 报错，length是只读属性，不能赋值修改</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>数组访问与常见坑（数组越界）：数组元素通过「下标」访问，下标从0开始，最大下标为「数组长度-1」，若超出这个范围，会抛出<code>ArrayIndexOutOfBoundsException</code>（数组越界异常）</li>
+</ul>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[] arr = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>&#125;;</span><br><span class="line">System.out.println(arr[<span class="number">0</span>]); <span class="comment">// 正确，输出1（第一个元素）</span></span><br><span class="line">System.out.println(arr[<span class="number">2</span>]); <span class="comment">// 正确，输出3（最后一个元素，下标=3-1=2）</span></span><br><span class="line"><span class="comment">// System.out.println(arr[3]); // 错误，下标3超出范围（最大为2），抛出越界异常</span></span><br></pre></td></tr></table></figure>
+<p>技巧：遍历数组时，优先使用增强for循环（无需手动控制下标），从根源避免越界；若需使用下标（如修改元素），可结合<code>arr.length</code>控制循环边界。</p>
+<ul>
+<li>补充：数组属于引用数据类型，即使是基本数据类型的数组，存储的也是元素的“引用地址”（而非直接存储值）；数组可以存储基本类型，也可以存储引用类型（如String数组、对象数组）。<br>            &#x2F;&#x2F; 引用类型数组（String数组）</li>
+</ul>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">String[] strArr = &#123;<span class="string">&quot;Java&quot;</span>, <span class="string">&quot;学习&quot;</span>, <span class="string">&quot;笔记&quot;</span>&#125;;</span><br><span class="line">System.out.println(strArr[<span class="number">1</span>]); <span class="comment">// 输出“学习”</span></span><br></pre></td></tr></table></figure>
+
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://example.com">moye</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://example.com/2026/02/22/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">http://example.com/2026/02/22/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://example.com" target="_blank">moye</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/02/06/hello-wrold/" title="hello wrold"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">hello wrold</div></div><div class="info-2"><div class="info-item-1">hello world </div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">moye</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84%EF%BC%9A%E4%BB%A3%E7%A0%81%E7%9A%84%E9%AA%A8%E6%9E%B6"><span class="toc-number">1.</span> <span class="toc-text">程序基本结构：代码的骨架</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Java%E7%A8%8B%E5%BA%8F%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84"><span class="toc-number">1.1.</span> <span class="toc-text">Java程序基本结构</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%98%E9%87%8F%E5%92%8C%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%9A%E6%95%B0%E6%8D%AE%E7%9A%84%E5%AE%B9%E5%99%A8"><span class="toc-number">2.</span> <span class="toc-text">变量和数据类型：数据的容器</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%888%E7%A7%8D%EF%BC%89"><span class="toc-number">2.1.</span> <span class="toc-text">基本数据类型（8种）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E7%94%A8%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-number">2.2.</span> <span class="toc-text">引用数据类型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E6%95%B0%E8%BF%90%E7%AE%97"><span class="toc-number">2.3.</span> <span class="toc-text">整数运算</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%AE%E7%82%B9%E6%95%B0%E8%BF%90%E7%AE%97"><span class="toc-number">2.4.</span> <span class="toc-text">浮点数运算</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%95%B0%E7%BB%84"><span class="toc-number">3.</span> <span class="toc-text">数组</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%95%B0%E7%BB%84%E7%9A%84%E5%A3%B0%E6%98%8E%EF%BC%88%E8%A7%84%E8%8C%83%E5%86%99%E6%B3%95%EF%BC%89"><span class="toc-number">3.1.</span> <span class="toc-text">一、数组的声明（规范写法）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E7%BB%84%E7%9A%84%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%88%E6%A0%B8%E5%BF%83%E6%AD%A5%E9%AA%A4%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">二、数组的初始化（核心步骤）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%9D%99%E6%80%81%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%88%E7%9B%B4%E6%8E%A5%E6%8C%87%E5%AE%9A%E5%85%83%E7%B4%A0%EF%BC%89"><span class="toc-number">3.2.1.</span> <span class="toc-text">1. 静态初始化（直接指定元素）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8A%A8%E6%80%81%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%88%E6%8C%87%E5%AE%9A%E9%95%BF%E5%BA%A6%EF%BC%8C%E9%BB%98%E8%AE%A4%E8%B5%8B%E5%80%BC%EF%BC%89"><span class="toc-number">3.2.2.</span> <span class="toc-text">2. 动态初始化（指定长度，默认赋值）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%95%B0%E7%BB%84%E7%9A%84%E8%AE%BF%E9%97%AE%E4%B8%8E%E9%81%8D%E5%8E%86"><span class="toc-number">3.3.</span> <span class="toc-text">三、数组的访问与遍历</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%8D%95%E4%B8%AA%E5%85%83%E7%B4%A0%E8%AE%BF%E9%97%AE"><span class="toc-number">3.3.1.</span> <span class="toc-text">1. 单个元素访问</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%95%B0%E7%BB%84%E9%81%8D%E5%8E%86%EF%BC%88%E6%89%B9%E9%87%8F%E8%AE%BF%E9%97%AE%E6%89%80%E6%9C%89%E5%85%83%E7%B4%A0%EF%BC%89"><span class="toc-number">3.3.2.</span> <span class="toc-text">2. 数组遍历（批量访问所有元素）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%8F%AF%E8%83%BD%E5%87%BA%E9%94%99%E7%82%B9"><span class="toc-number">3.4.</span> <span class="toc-text">四、可能出错点</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/22/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Java 基础（1）">Java 基础（1）</a><time datetime="2026-02-22T09:39:00.000Z" title="发表于 2026-02-22 17:39:00">2026-02-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/06/hello-wrold/" title="hello wrold">hello wrold</a><time datetime="2026-02-06T08:05:41.000Z" title="发表于 2026-02-06 16:05:41">2026-02-06</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By moye</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
